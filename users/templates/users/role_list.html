@@ -1,0 +1,22 @@
+{% extends "users/base.html" %}
+{% block title %}Управление ролями пользователя {% endblock %}
+{% block content %}
+<section>
+    <header>
+        <h1>Список ролей пользователя</h1>
+    </header>
+</section>
+<section>
+    <p><a href="{% url 'users:create_role'%}">Добавить роль</a></p>
+</section>
+<section id="roles">
+    {% for role in roles %}
+    <p><a href="{% url 'users:role_detail' role.pk %}">{{ role.rolename }}</a></p>
+    {% empty %}
+    <li>Список ролей пользователя пуст.</li>
+    {% endfor %}
+</section>
+<nav>
+    <p><a href="{% url 'users:manage_user' %} ">Управлнеие пользователями</a></p>
+</nav>
+{% endblock %}
