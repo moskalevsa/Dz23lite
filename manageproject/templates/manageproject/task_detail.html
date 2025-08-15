@@ -1,0 +1,25 @@
+{% extends "manageproject/base.html" %}
+{% block title %}Задача проекта{% endblock %}
+{% block content %}
+<section id=postdet>
+
+    <div class="project">
+        <p>Проект {{ task.project }}</p>
+        <p>Задача {{ task.name }}</p>
+        <p>назначена - {{ task.assigned_to }}</p>
+        <p>Начало работы - {{ task.start_date }}</p>
+        <p>Окончание работы - {{task.end_date }}</p>
+        <p>Приоритет -{{task.priority }}</p>
+        <p>Описание - {{task.description }}</p>
+    </div>
+</section>
+<section>
+    <nav class="container">
+        <p><a href="{% url 'manageproject:update_task' task.pk %}">Редактировать</a></p>
+        <p><a href="{% url 'manageproject:delete_task' task.pk %}">Удалить</a></p>
+        <p><a href="{% url 'manageproject:task_list' %}">Список задач</a></p>
+    </nav>
+</section>
+{% endblock %}
+
+
