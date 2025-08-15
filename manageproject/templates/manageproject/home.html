@@ -1,0 +1,16 @@
+{% extends "manageproject/base.html" %}
+
+{% block content %}
+<section>
+    <header>
+        <h1>Управление проектами</h1>
+    </header>
+</section>
+<section id="thought">
+    <nav>
+        <p><a href="{% url 'manageproject:project_list' %}">Список проектов</a></p>
+        <p><a href="{% url 'manageproject:task_list' %}">Список задач</a></p>
+        <p><a href="{% url 'users:main' %} ">Главная страница</a></p>
+    </nav>
+</section>
+{% endblock %}
