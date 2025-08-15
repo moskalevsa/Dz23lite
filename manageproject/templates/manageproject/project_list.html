@@ -1,0 +1,22 @@
+{% extends "manageproject/base.html" %}
+{% block title %}Список проектов{% endblock %}
+{% block content %}
+<section>
+    <header>
+        <h1>Список проектов</h1>
+    </header>
+</section>
+<section>
+    <p><a href="{% url 'manageproject:create_project'%}">Добавить проект</a></p>
+</section>
+<section id="roles">
+    {% for project in projects %}
+    <p><a href="{% url 'manageproject:project_detail' project.pk %}">{{ project.project_name }}</a></p>
+    {% empty %}
+    <li>Список проектов пуст.</li>
+    {% endfor %}
+</section>
+<nav>
+    <p><a href="{% url 'manageproject:manage_project' %} ">управление проектами</a></p>
+</nav>
+{% endblock %}
