@@ -1,0 +1,18 @@
+{% extends "manageproject/base.html" %}
+{% block title %}Роль пользователя{% endblock %}
+{% block content %}
+<section id=postdet>
+
+    <div class="project">
+        <p>{{ project.project_name }}</p>
+    </div>
+</section>
+<section>
+    <nav class="container">
+        <p><a href="{% url 'manageproject:update_project' project.pk %}">Редактировать</a></p>
+        <p><a href="{% url 'manageproject:delete_project' project.pk %}">Удалить</a></p>
+        <p><a href="{% url 'manageproject:project_list' %}">Список проектов</a></p>
+    </nav>
+</section>
+{% endblock %}
+
