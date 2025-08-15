@@ -1,0 +1,19 @@
+{% extends "users/base.html" %}
+
+{% block content %}
+<section>
+    <header>
+        <h1>Управление пользователями</h1>
+    </header>
+</section>
+<section id="thought">
+    <nav>
+        <p><a href="{% url 'users:registr'%} ">Регистрация</a></p
+        <p><a href="{% url 'users:role_list' %}">Список ролей</a></p>
+        <p><a href="{% url 'users:user_list' %}">Список пользователей</a></p>
+    </nav>
+</section>
+<section>
+    <a href="{% url 'users:main' %} ">Главная страница</a>
+</section>
+{% endblock %}
