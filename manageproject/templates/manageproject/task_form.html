@@ -1,0 +1,14 @@
+{% extends "manageproject/base.html" %}
+{% block title %}Задача проекта{% endblock %}
+{% block content %}
+<section id=roleform>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+    <a href="{% url 'manageproject:task_list' %}">Список задач</a>
+</section>
+{% endblock %}
