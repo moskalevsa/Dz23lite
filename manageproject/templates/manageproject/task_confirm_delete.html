@@ -1,0 +1,15 @@
+{% extends "manageproject/base.html" %}
+{% block title %}Удаление задачи{% endblock %}
+{% block content %}
+<section id=postform>
+    <div class="container">
+        <h3>Удалить {{ task.name }}?</h3>
+        <p>Вы уверены, что хотите удалить эту задачу?</p>
+        <form method="post">
+            {% csrf_token %}
+            <p><button type="submit">Да, удалить</button></p>
+            <a href="{% url 'manageproject:task_list' %}" >K списку задач</a>
+        </form>
+    </div>
+</section>
+{% endblock %}
