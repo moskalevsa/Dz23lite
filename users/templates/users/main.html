@@ -1,0 +1,15 @@
+{% extends "users/base.html" %}
+{% block content %}
+<section>
+    <header>
+        <h1>Управление проектами домашняя страница </h1>
+    </header>
+    <p><a href="{% url 'users:login'%} ">Войти</a></p>
+</section>
+<section id="thought">
+    <nav>
+        <p><a href="{% url 'users:manage_user' %}">Управление пользователями</a></p>
+        <p><a href="{% url 'manageproject:manage_project' %}">Управление проектами</a></p>
+    </nav>
+</section>
+{% endblock %}
