@@ -1,0 +1,15 @@
+{% extends "users/base.html" %}
+{% block title %}Удалениеh роли пользователя{% endblock %}
+{% block content %}
+<section id=postform>
+    <div class="container">
+        <h3>Удалить {{ role.name }}?</h3>
+        <p>Вы уверены, что хотите удалить эту рольу?</p>
+        <form method="post">
+            {% csrf_token %}
+            <p><button type="submit">Да, удалить</button></p>
+            <a href="{% url 'users:role_list' %}" >K списку ролей</a>
+        </form>
+    </div>
+</section>
+{% endblock %}
