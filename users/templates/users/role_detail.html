@@ -1,0 +1,18 @@
+{% extends "users/base.html" %}
+{% block title %}Роль пользователя{% endblock %}
+{% block content %}
+<section id=postdet>
+
+    <div class="container">
+        <p>{{ role.rolename }}</p>
+    </div>
+</section>
+<section>
+    <nav class="container">
+        <p><a href="{% url 'users:update_role' role.pk %}">Редактировать</a></p>
+        <p><a href="{% url 'users:delete_role' role.pk %}">Удалить</a></p>
+        <p><a href="{% url 'users:role_list' %}">Список ролей пользователя</a></p>
+    </nav>
+</section>
+{% endblock %}
+
