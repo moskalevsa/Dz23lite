@@ -1,0 +1,14 @@
+{% extends "manageproject/base.html" %}
+{% block title %}Проект{% endblock %}
+{% block content %}
+<section id=userform>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+    <p><a href="{% url 'manageproject:project_list' %}">Список проектов</a></p>
+</section>
+{% endblock %}
