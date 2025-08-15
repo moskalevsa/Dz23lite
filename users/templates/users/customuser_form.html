@@ -1,0 +1,14 @@
+{% extends "users/base.html" %}
+{% block title %}Регистрация пользователя{% endblock %}
+{% block content %}
+<section id=userform>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+    <p><a href="{% url 'users:manage_user' %} ">Управление пользователями</a></p>
+</section>
+{% endblock %}
